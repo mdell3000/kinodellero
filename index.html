@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>KINO DELLERO</title>
+<style>body{font:16px system-ui,sans-serif;background:#141414;color:#eee;display:grid;place-items:center;height:100vh;margin:0;text-align:center}a{color:#e50914}</style>
+</head><body><p id="m">Opening KINO DELLERO&hellip;</p>
+<script>
+(function(){
+  var m=document.getElementById("m");
+  function off(){m.innerHTML="<strong>KINO DELLERO</strong> is offline right now.<br>Try again later.";}
+  function go(j){if(j&&j.url){m.innerHTML='Opening KINO DELLERO&hellip;<br><a href="'+j.url+'">Tap here if nothing happens</a>';location.replace(j.url);}else off();}
+  fetch("https://api.github.com/repos/mdell3000/kinodellero/contents/target.json?ref=main&t="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"})
+    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(go)
+    .catch(function(){fetch("target.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(go).catch(off);});
+})();
+</script></body></html>
